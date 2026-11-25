@@ -71,7 +71,7 @@ wetrackr                        | https://wetrakr.com/                          
 anilist                         | https://anilist.co/                                                                   | helium-browser -P prinixoz --app="$url"
 anichart                        | https://anichart.net/                                                                 | helium-browser -P prinixoz --app="$url"
 
-prinixoz - linkedin             | https://linkedin.com/                                                                 | librewolf -P prinixoz
+prinixoz - linkedin             | https://linkedin.com/                                                                 | helium-browser -P prinixoz --app="%u"
 prinixoz - github               | https://github.com/                                                                   | librewolf -P prinixoz
 
 
