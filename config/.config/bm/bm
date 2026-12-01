@@ -54,6 +54,7 @@ prinixoz - github website       | https://github.com/prinixoz/website           
 prinixoz - gmail                | https://mail.google.com/                                                              | helium-browser -P prinixoz 
 prinixoz - calendar             | https://calendar.google.com/                                                          | helium-browser -P prinixoz 
 prinixoz - youtube              | https://youtube.com/                                                                  | helium-browser -P prinixoz 
+prinixoz - restream             | https://restream.io/                                                                  | helium-browser -P prinixoz --app="%u"
 prinixoz - channel              | https://studio.youtube.com/                                                           | helium-browser -P prinixoz 
 prinixoz - discord              | https://discord.com/app                                                               | helium-browser -P prinixoz 
 prinixoz - instagram            | https://www.instagram.com/prinixoz/saved/all-posts/                                   | helium-browser -P prinixoz --app="$url"
