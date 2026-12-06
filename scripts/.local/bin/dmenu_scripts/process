@@ -1,2 +1,2 @@
 #!/bin/bash
-killall $(ps -A | awk '{print $4}' | $@ )
+pkill -9 $(ps -A | awk '{print $4}' | $@ )

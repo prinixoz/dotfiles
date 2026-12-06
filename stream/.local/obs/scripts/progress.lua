@@ -7,7 +7,7 @@ p_after_text = ""
 p_source_name = ""
 p_target_scenes_raw = ""
 target_scenes_list = {}
-current_count = 1
+current_count = 0
 
 -- Hotkey IDs
 hotkey_inc_id = obs.OBS_INVALID_HOTKEY_ID
@@ -108,7 +108,7 @@ end
 
 function decrement_counter(pressed)
     if pressed then
-        if current_count > 1 then
+        if current_count > 0 then
             current_count = current_count - 1
             update_text_source()
         end
@@ -179,8 +179,8 @@ function script_update(settings)
     p_target_scenes_raw = obs.obs_data_get_string(settings, "target_scenes")
     target_scenes_list = parse_target_scenes(p_target_scenes_raw)
 
-    if current_count < 1 then
-        current_count = 1
+    if current_count < 0 then
+        current_count = 0
     end
 
     update_text_source()
