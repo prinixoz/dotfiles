@@ -61,6 +61,7 @@ prinixoz - channel              | https://studio.youtube.com/                   
 prinixoz - discord              | https://discord.com/app                                                               | helium-browser -P prinixoz 
 prinixoz - instagram            | https://www.instagram.com/prinixoz/saved/all-posts/                                   | helium-browser -P prinixoz --app="$url"
 prinixoz - reddit               | https://reddit.com/                                                                   | helium-browser -P prinixoz --app="$url"
+prinixoz - twitter              | https://x.com/                                                                        | helium-browser -P prinixoz --app="$url"
 prinixoz - monkeytype           | https://monkeytype.com/                                                               | helium-browser -P prinixoz --app="$url"
 prinixoz - dualingo             | https://www.duolingo.com/learn                                                        | helium-browser -P prinixoz --app="$url"
 prinixoz - kick                 | https://kick.com/prinixoz                                                             | helium-browser -P prinixoz --app="$url"
@@ -118,7 +119,6 @@ yt                              | https://youtube.com/?theme=dark               
 
 ### Social                      |                                                                                       |
 whatsapp                        | https://web.whatsapp.com/                                                             | helium-browser -P personal --app="%u"
-twitter                         | https://x.com/                                                                        | librewolf -P reddit
 pintrest                        | https://pintrest.com/                                                                 | librewolf -P social
 
 
