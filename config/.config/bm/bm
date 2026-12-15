@@ -33,7 +33,6 @@ developerhare                   | https://www.skillshare.com/                   
 udemy                           | https://www.udemy.com/course/100-days-of-python/learn/                                | librewolf -P google
 
 ## Google and Mail :(           |                                                                                       |
-priyanshu.sharma1207@gmail.com  | https://mail.google.com/mail/u/0/#inbox                                               | librewolf -P google
 home                            | https://home.google.com/u/0/                                                          | librewolf -P google
 tasks                           | https://tasks.google.com/u/1                                                          | librewolf -P google
 drive                           | drive.google.com                                                                      | librewolf -P google
@@ -44,10 +43,13 @@ prinixos - contacts             | https://contacts.google.com/                  
 prinixos - groww                | https://groww.in/mutual-funds/user/dashboard                                          | helium-browser -P prinixos --app="$url"
 
 
+prinixoz - chatgpt              | https://chatgpt.com/?temporary-chat=true                                              | helium-browser -P priyanshu --app="%u"
+priyanshu - gmail               | https://mail.google.com/mail/u/0/#inbox                                               | helium-browser -P priyanshu
+
+
 prinixoz - website              | https://blog.prinixoz.com/                                                            
 prinixoz - leetcode             | https://leetcode.com/                                                                 | librewolf -P prinixoz
 prinixoz - gemini               | https://gemini.google.com/app                                                         | helium-browser -P prinixoz 
-prinixoz - chatgpt              | https://chatgpt.com/?temporary-chat=true                                              | helium-browser -P priyanshu --app="%u"
 prinixoz - drive                | https://drive.google.com/                                                             | helium-browser -P prinixoz 
 prinixoz - notebooklm           | https://notebooklm.google.com/                                                        | helium-browser -P prinixoz 
 prinixoz - github website       | https://github.com/prinixoz/website                                                   | helium-browser -P prinixoz 

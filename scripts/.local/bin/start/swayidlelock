@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 swayidle -w \
-    timeout 600 "$HOME/.local/bin/start/lock -v -s" \
-    before-sleep "$HOME/.local/bin/start/lock -v"
+    timeout 600 "$HOME/.local/bin/start/lock --idle -v -s" \
+    before-sleep "$HOME/.local/bin/start/lock -v -n"

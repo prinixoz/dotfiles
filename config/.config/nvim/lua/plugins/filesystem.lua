@@ -1,6 +1,7 @@
 return {
     {
         'nvim-telescope/telescope.nvim',
+        branch = 'master',
         dependencies = { 'nvim-lua/plenary.nvim' },
         config = function()
             local telescope = require('telescope')
@@ -8,6 +9,9 @@ return {
 
             telescope.setup({
                 defaults = {
+                    preview = {
+                        treesitter = false,
+                    },
                     file_ignore_patterns = {
                         "node_modules",
                         ".git/",

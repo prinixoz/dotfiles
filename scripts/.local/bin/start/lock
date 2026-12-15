@@ -1,101 +1,151 @@
 #!/usr/bin/env bash
 
+# 1. Atomic Lock Check
+LOCK_FILE="/tmp/swaylock_wrapper_${USER}.lock"
+COOLDOWN_FILE="/tmp/swaylock_cooldown_${USER}"
+COOLDOWN_SECONDS=5
+
+exec 200>"$LOCK_FILE"
+if ! flock -n 200; then
+    echo "Lock script is already running."
+    exit 0
+fi
+
+# 2. Prevent rapid re-locking after unlock
+if [[ -f "$COOLDOWN_FILE" ]]; then
+    LAST_UNLOCK=$(cat "$COOLDOWN_FILE")
+    NOW=$(date +%s)
+    if (( NOW - LAST_UNLOCK < COOLDOWN_SECONDS )); then
+        echo "In post-unlock cooldown, ignoring queued lock event."
+        exit 0
+    fi
+fi
+
+# Double-check in case swaylock was invoked externally
 if pgrep -x swaylock >/dev/null 2>&1; then
     echo "swaylock already running, skipping new lock"
     exit 0
 fi
 
-# 1. Initialize variables
+# 3. Initialize variables
 PAUSE_MEDIA=0
 ENABLE_SLEEP=1
-SLEEP_DELAY=1800 # Default to 300 seconds (5 mins)
+IDLE_TRIGGER=0
+SLEEP_DELAY=1800
 SWAYLOCK_ARGS=()
+SLEEP_TIMER_PID=""
 
-light_on(){
-    (GATEWAY_IP="192.168.29.1"
-    COUNTER=0
+# 4. Ensure background timers are always killed if the script exits or crashes
+cleanup() {
+    if [[ -n "$SLEEP_TIMER_PID" ]] && kill -0 "$SLEEP_TIMER_PID" 2>/dev/null; then
+        pkill -P "$SLEEP_TIMER_PID" >/dev/null 2>&1
+        kill "$SLEEP_TIMER_PID" >/dev/null 2>&1
+    fi
+}
+trap cleanup EXIT INT TERM
 
-    while ! ping -c 1 -W 1 "$GATEWAY_IP" >/dev/null 2>&1; do
-        COUNTER=$((COUNTER + 1))
-        if [ "$COUNTER" -ge 100 ]; then
-            echo "Network timeout reached."
-            break
-        fi
-        sleep 0.1
-    done
+light_on() {
+    (
+        GATEWAY_IP=$(ip route | awk '/default/ {print $3; exit}')
+        GATEWAY_IP="${GATEWAY_IP:-192.168.29.1}"
+        COUNTER=0
 
-    wizctl --scene daylight --brightness 100&
+        while ! ping -c 1 -W 1 "$GATEWAY_IP" >/dev/null 2>&1; do
+            COUNTER=$((COUNTER + 1))
+            if [ "$COUNTER" -ge 100 ]; then
+                echo "Network timeout reached."
+                exit 1
+            fi
+            sleep 0.1
+        done
+
+        wizctl --scene daylight --brightness 100 >/dev/null 2>&1
     ) &
 }
 
-light_off(){
+light_off() {
     now=$(date +%H%M)
     if (( 10#$now >= 1600 || 10#$now <= 630 )); then
-        wizctl --scene warm-white --brightness 40&
+        wizctl --scene warm-white --brightness 40 >/dev/null 2>&1 &
     else
-        wizctl off&
+        wizctl off >/dev/null 2>&1 &
     fi
 }
 
-# 2. Parse arguments
+# 5. Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
         -v|--video-pause)
             PAUSE_MEDIA=1
-            shift # Move past the argument
+            shift
             ;;
         -s|--sleep)
             ENABLE_SLEEP=1
-            # Check if the next argument ($2) is a number
             if [[ -n "$2" ]] && [[ "$2" =~ ^[0-9]+$ ]]; then
                 SLEEP_DELAY="$2"
-                shift 2 # Move past the flag and the number
+                shift 2
             else
-                shift 1 # Move past the flag, use default SLEEP_DELAY
+                shift 1
             fi
             ;;
+        -n|--no-sleep)
+            ENABLE_SLEEP=0
+            shift
+            ;;
+        -i|--idle)
+            IDLE_TRIGGER=1
+            shift
+            ;;
         -h|--help)
-            echo "Usage: $0 [-v|--video-pause] [-s|--sleep [seconds]] [swaylock arguments...]"
+            echo "Usage: $0 [-v|--video-pause] [-s|--sleep [seconds]] [-n|--no-sleep] [-i|--idle] [swaylock arguments...]"
             exit 0
             ;;
+        --)
+            shift
+            SWAYLOCK_ARGS+=("$@")
+            break
+            ;;
         *)
-            # If it's not a script flag, save it to pass to swaylock later
             SWAYLOCK_ARGS+=("$1")
             shift
             ;;
     esac
 done
 
-# 3. Check if already locked
+# 6. Abort if triggered by an idle timeout while media is actively playing
+if [ "$IDLE_TRIGGER" -eq 1 ]; then
+    if playerctl status 2>/dev/null | grep -q "Playing" || mpc status 2>/dev/null | grep -q "\[playing\]"; then
+        echo "Media is playing, skipping idle lock."
+        exit 0
+    fi
+fi
 
-# 4. Execute media pause if the flag was passed
+# 7. Execute media pause if the flag was passed
 if [ "$PAUSE_MEDIA" -eq 1 ]; then
     playerctl -a pause >/dev/null 2>&1 &
     mpc pause >/dev/null 2>&1 &
 fi
 
-
-# 6. Start sleep timer in the background if enabled
+# 8. Start sleep timer in the background if enabled
 if [ "$ENABLE_SLEEP" -eq 1 ]; then
     (
         sleep "$SLEEP_DELAY"
         systemctl suspend
-        ) &
-        # Save the Process ID (PID) of the background timer
-        SLEEP_TIMER_PID=$! 
+    ) &
+    SLEEP_TIMER_PID=$!
 fi
 
-# 5. Turn off lights
+# 9. Turn off lights
 light_off
 
-# 7. Run swaylock with any remaining arguments (blocking)
+# 10. Run swaylock with any remaining arguments (blocking)
 swaylock "${SWAYLOCK_ARGS[@]}"
 
-# 8. Cancel the sleep timer immediately after unlock (if it hasn't fired yet)
-if [ "$ENABLE_SLEEP" -eq 1 ] && kill -0 "$SLEEP_TIMER_PID" 2>/dev/null; then
-    kill "$SLEEP_TIMER_PID" >/dev/null 2>&1
-fi
+# Record unlock timestamp
+date +%s > "$COOLDOWN_FILE"
 
-PAUSE_MEDIA=0
-# 9. Post-unlock network check and lights on
+# 11. Cancel the sleep timer immediately after unlock
+cleanup
+
+# 12. Post-unlock network check and lights on
 light_on
