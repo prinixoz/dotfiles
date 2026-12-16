@@ -38,6 +38,7 @@ tasks                           | https://tasks.google.com/u/1                  
 drive                           | drive.google.com                                                                      | librewolf -P google
 
 prinixos - gmail                | https://mail.google.com/                                                              | helium-browser -P prinixos --app="$url"
+prinixos - youtube              | https://www.youtube.com/feed/subscriptions                                            | helium-browser -P prinixos --app="$url"
 prinixos - drive                | https://drive.google.com/                                                             | helium-browser -P prinixos --app="$url"
 prinixos - contacts             | https://contacts.google.com/                                                          | helium-browser -P prinixos --app="$url"
 prinixos - groww                | https://groww.in/mutual-funds/user/dashboard                                          | helium-browser -P prinixos --app="$url"
@@ -57,7 +58,7 @@ roadmap                         | https://roadmap.sh/                           
 prinixoz - github               | https://github.com/                                                                   | helium-browser -P prinixoz 
 prinixoz - gmail                | https://mail.google.com/                                                              | helium-browser -P prinixoz 
 prinixoz - calendar             | https://calendar.google.com/                                                          | helium-browser -P prinixoz 
-prinixoz - youtube              | https://youtube.com/                                                                  | helium-browser -P prinixoz 
+prinixoz - youtube              | https://www.youtube.com/feed/subscriptions                                            | helium-browser -P prinixoz --app="%u"
 prinixoz - restream             | https://restream.io/                                                                  | helium-browser -P prinixoz --app="%u"
 prinixoz - channel              | https://studio.youtube.com/                                                           | helium-browser -P prinixoz 
 prinixoz - discord              | https://discord.com/app                                                               | helium-browser -P prinixoz 
