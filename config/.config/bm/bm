@@ -44,7 +44,6 @@ prinixos - contacts             | https://contacts.google.com/                  
 prinixos - groww                | https://groww.in/mutual-funds/user/dashboard                                          | helium-browser -P prinixos --app="$url"
 
 
-prinixoz - chatgpt              | https://chatgpt.com/?temporary-chat=true                                              | helium-browser -P priyanshu --app="%u"
 priyanshu - gmail               | https://mail.google.com/mail/u/0/#inbox                                               | helium-browser -P priyanshu
 
 
@@ -56,6 +55,7 @@ prinixoz - notebooklm           | https://notebooklm.google.com/                
 prinixoz - github website       | https://github.com/prinixoz/website                                                   | helium-browser -P prinixoz 
 roadmap                         | https://roadmap.sh/                                                                   | helium-browser -P prinixoz
 prinixoz - github               | https://github.com/                                                                   | helium-browser -P prinixoz 
+prinixoz - chatgpt              | https://chatgpt.com/?temporary-chat=true                                              | helium-browser -P prinixoz --app="%u"
 prinixoz - gmail                | https://mail.google.com/                                                              | helium-browser -P prinixoz 
 prinixoz - calendar             | https://calendar.google.com/                                                          | helium-browser -P prinixoz 
 prinixoz - youtube              | https://www.youtube.com/feed/subscriptions                                            | helium-browser -P prinixoz --app="%u"
