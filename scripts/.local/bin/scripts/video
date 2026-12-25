@@ -15,7 +15,7 @@ echo
 ffmpeg \
   -hide_banner \
   -thread_queue_size 512 \
-  -f v4l2 -framerate "$FRAMERATE" -video_size "$RESOLUTION" -fflags nobuffer -flags low_delay -probesize 32 -avioflags direct \
+  -f v4l2 -input_format mjpeg -framerate "$FRAMERATE" -video_size "$RESOLUTION" -fflags nobuffer -flags low_delay -probesize 32 -avioflags direct \
   -i "$VIDEO_DEV" \
   -f pulse -i "$AUDIO_DEV" \
   -filter_complex "\
