@@ -107,6 +107,7 @@ alias v=nvim
 alias vim=nvim
 
 alias nvidia-settings="nvidia-settings --config="$XDG_CONFIG_HOME"/nvidia/settings"
+alias adb='env HOME="$XDG_DATA_HOME/android" adb'
 
 
 # NOCONFIG

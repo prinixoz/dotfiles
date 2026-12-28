@@ -90,7 +90,7 @@ export PARALLEL_HOME="$XDG_CONFIG_HOME/parallel"
 export ANDROID_HOME="$XDG_DATA_HOME/android"
 export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
 
-export STARSHIP_CONFIG="$HOME/.starship/config.toml"
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship.toml"
 
 export VIEB_DATAFOLDER="$XDG_DATA_HOME/Vieb"
 
