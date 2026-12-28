@@ -1,4 +1,13 @@
-[ssh]
-format = "ssh: [$user@$hostname](yellow) "
+[username]
+style_user = "yellow"
+style_root = "red bold"
+format = "[$user]($style)"
+show_always = false
+disabled = false
+
+[hostname]
+ssh_only = true
+ssh_symbol = ""
+format = "[@$hostname](yellow) "
 disabled = false
 

@@ -19,7 +19,6 @@ neptl                           | https://onlinecourses.nptel.ac.in/e-learning/c
 ################################################### JAPANESE ##################################################################################################
 jlpt practice                   | https://www.japanesejlpt.com/learn-japanese/katakana-practice/                        |
 ### tracker                     |                                                                                       |
-habit tracker                   | https://www.lifeofdiscipline.com/my-habits                                            | librewolf -P trackers
 todoist                         | https://app.todoist.com/app/                                                          | librewolf -P trackers
 money                           | https://docs.google.com/spreadsheets/d/1YOTBs1uNbQ7GLrWTylaTyxh04IZjNie7RFBoOn8TY_w   | librewolf -P google
 
